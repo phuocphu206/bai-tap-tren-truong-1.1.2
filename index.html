@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vai trò của mạng Internet</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap");
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Source Sans 3", sans-serif;
+        background: #faf8f4;
+        color: #1a1a1a;
+        min-height: 100vh;
+      }
+
+      /* ── TABLE OF CONTENTS ── */
+      .toc-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 48px 20px 60px;
+      }
+
+      table {
+        width: min(70%, 900px);
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      th {
+        padding: 28px 20px;
+        background: #6b3a1f;
+        color: #f5e6d3;
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      td {
+        border: 1px solid #e8ddd3;
+        padding: 14px 18px;
+      }
+
+      tr:hover td {
+        background: #fdf5ee;
+      }
+
+      td:first-child {
+        font-weight: 700;
+        width: 60px;
+        text-align: center;
+        color: #6b3a1f;
+        font-size: 1.05rem;
+      }
+
+      td a {
+        color: #6b3a1f;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.2s;
+      }
+
+      td a::after {
+        content: "↓";
+        font-size: 0.9rem;
+        opacity: 0.6;
+        transition: transform 0.3s;
+      }
+
+      td a:hover {
+        color: #c0632a;
+      }
+      td a:hover::after {
+        transform: translateY(3px);
+      }
+
+      /* ── CONTENT SECTIONS ── */
+      .sections-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 20px 80px;
+        gap: 32px;
+      }
+
+      .section {
+        width: min(70%, 900px);
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+
+      .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-header {
+        background: #6b3a1f;
+        color: #f5e6d3;
+        padding: 20px 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .section-label {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        line-height: 1.4;
+      }
+
+      .section-body {
+        padding: 28px;
+      }
+
+      .subsection {
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #e8ddd3;
+      }
+
+      .subsection:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .subsection h3 {
+        font-family: "Source Sans 3", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #6b3a1f;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .subsection h3::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: #c0632a;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .subsection p {
+        color: #444;
+        line-height: 1.75;
+        font-size: 0.97rem;
+      }
+
+      /* back to top */
+      .back-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 20px;
+        color: #6b3a1f;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+      }
+      .back-top:hover {
+        opacity: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-wrapper" id="top">
+      <table>
+        <tr>
+          <th colspan="2">
+            VAI TRÒ CỦA MẠNG INTERNET ĐỐI VỚI CUỘC SỐNG CỦA CHÚNG TA
+          </th>
+        </tr>
+
+        <tr>
+          <td><b>A.</b></td>
+          <td>
+            <a href="#section-a"
+              ><b><u>Tổng quan về mạng Internet</u></b></a
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>1.</td>
+          <td>Tầm quan trọng của mạng Internet</td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>Một số trình duyệt hỗ trợ truy cập vào Internet</td>
+        </tr>
+        <tr>
+          <td>3.</td>
+          <td>Những khác biệt cơ bản giữa Internet và mạng máy tính/network</td>
+        </tr>
+
+        <tr>
+          <td><b>B.</b></td>
+          <td>
+            <a href="#section-b"
+              ><b
+                ><u
+                  >Những lợi ích to lớn mà mạng Internet mang lại cho con
+                  người</u
+                ></b
+              ></a
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>1.</td>
+          <td>Lợi ích của internet đối với học sinh, sinh viên</td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>Lợi ích của internet đối với doanh nghiệp trong kinh doanh</td>
+        </tr>
+
+        <tr>
+          <td><b>C.</b></td>
+          <td>
+            <a href="#section-c"
+              ><b
+                ><u
+                  >Vì sao nói mạng Internet là một công cụ hỗ trợ đắc lực?</u
+                ></b
+              ></a
+            >
+          </td>
+        </tr>
+        <tr>
+          <td>1.</td>
+          <td>Tạo nên sự kết nối</td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>Kho kiến thức khổng lồ</td>
+        </tr>
+        <tr>
+          <td>3.</td>
+          <td>Môi trường kinh doanh lý tưởng</td>
+        </tr>
+        <tr>
+          <td>4.</td>
+          <td>Trong giáo dục</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- CONTENT SECTIONS -->
+    <div class="sections-wrapper">
+      <!-- SECTION A -->
+      <div class="section" id="section-a">
+        <div class="section-header">
+          <span class="section-label">A.</span>
+          <span class="section-title">Tổng quan về mạng Internet</span>
+        </div>
+        <div class="section-body">
+          <div class="subsection">
+            <h3>1. Tầm quan trọng của mạng Internet</h3>
+            <p>
+              Internet đã trở thành hạ tầng thiết yếu của xã hội hiện đại, kết
+              nối hàng tỷ người dùng trên toàn thế giới. Từ giao tiếp, học tập
+              đến mua sắm và giải trí, hầu hết các hoạt động trong cuộc sống đều
+              có sự tham gia của Internet. Đây là nền tảng thúc đẩy kinh tế số
+              và cách mạng công nghiệp 4.0.
+            </p>
+          </div>
+          <div class="subsection">
+            <h3>2. Một số trình duyệt hỗ trợ truy cập vào Internet</h3>
+            <p>
+              Các trình duyệt phổ biến hiện nay bao gồm Google Chrome, Mozilla
+              Firefox, Microsoft Edge, Safari và Opera. Mỗi trình duyệt có ưu
+              điểm riêng về tốc độ, bảo mật và khả năng tùy chỉnh, giúp người
+              dùng trải nghiệm Internet thuận tiện và mượt mà hơn.
+            </p>
+          </div>
+          <div class="subsection">
+            <h3>
+              3. Những khác biệt cơ bản giữa Internet và mạng máy tính/network
+            </h3>
+            <p>
+              Mạng máy tính (network) là hệ thống kết nối các thiết bị trong
+              phạm vi giới hạn (LAN, WAN), trong khi Internet là mạng toàn cầu
+              kết nối hàng triệu mạng nhỏ lại với nhau. Internet sử dụng giao
+              thức TCP/IP chuẩn hóa, cho phép mọi thiết bị trên thế giới giao
+              tiếp với nhau không giới hạn địa lý.
+            </p>
+          </div>
+          <a class="back-top" href="#top">↑ Quay lại mục lục</a>
+        </div>
+      </div>
+
+      <!-- SECTION B -->
+      <div class="section" id="section-b">
+        <div class="section-header">
+          <span class="section-label">B.</span>
+          <span class="section-title"
+            >Những lợi ích to lớn mà mạng Internet mang lại cho con người</span
+          >
+        </div>
+        <div class="section-body">
+          <div class="subsection">
+            <h3>1. Lợi ích của internet đối với học sinh, sinh viên</h3>
+            <p>
+              Internet mở ra kho tài nguyên học tập vô tận: giáo trình, video
+              bài giảng, thư viện số, diễn đàn học thuật. Học sinh, sinh viên có
+              thể học trực tuyến, tra cứu thông tin, làm bài tập nhóm từ xa và
+              tiếp cận kiến thức từ các trường đại học hàng đầu thế giới thông
+              qua các nền tảng như Coursera, edX, Khan Academy.
+            </p>
+          </div>
+          <div class="subsection">
+            <h3>
+              2. Lợi ích của internet đối với doanh nghiệp trong kinh doanh
+            </h3>
+            <p>
+              Doanh nghiệp tận dụng Internet để mở rộng thị trường toàn cầu,
+              tiếp cận khách hàng qua thương mại điện tử, tiếp thị số và mạng xã
+              hội. Internet giúp giảm chi phí vận hành, tăng tốc độ giao dịch,
+              hỗ trợ làm việc từ xa và tối ưu hóa chuỗi cung ứng một cách hiệu
+              quả.
+            </p>
+          </div>
+          <a class="back-top" href="#top">↑ Quay lại mục lục</a>
+        </div>
+      </div>
+
+      <!-- SECTION C -->
+      <div class="section" id="section-c">
+        <div class="section-header">
+          <span class="section-label">C.</span>
+          <span class="section-title"
+            >Vì sao nói mạng Internet là một công cụ hỗ trợ đắc lực?</span
+          >
+        </div>
+        <div class="section-body">
+          <div class="subsection">
+            <h3>1. Tạo nên sự kết nối</h3>
+            <p>
+              Internet xóa bỏ rào cản địa lý, giúp con người kết nối với nhau dễ
+              dàng qua email, mạng xã hội, gọi video. Gia đình, bạn bè và đối
+              tác kinh doanh dù cách xa nhau vạn dặm vẫn có thể giao tiếp tức
+              thì, tạo nên một cộng đồng toàn cầu gắn kết chưa từng có.
+            </p>
+          </div>
+          <div class="subsection">
+            <h3>2. Kho kiến thức khổng lồ</h3>
+            <p>
+              Với hàng tỷ trang web, cơ sở dữ liệu và tài liệu số, Internet là
+              thư viện lớn nhất nhân loại từng tạo ra. Mọi câu hỏi đều có thể
+              tìm được câu trả lời, mọi lĩnh vực đều có cộng đồng chuyên gia
+              chia sẻ kiến thức miễn phí hoặc có phí.
+            </p>
+          </div>
+          <div class="subsection">
+            <h3>3. Môi trường kinh doanh lý tưởng</h3>
+            <p>
+              Internet tạo ra các mô hình kinh doanh mới như thương mại điện tử,
+              kinh tế chia sẻ, freelance toàn cầu. Chi phí khởi nghiệp thấp hơn,
+              khả năng tiếp cận thị trường rộng hơn và tốc độ mở rộng nhanh hơn
+              so với kinh doanh truyền thống.
+            </p>
+          </div>
+          <div class="subsection">
+            <h3>4. Trong giáo dục</h3>
+            <p>
+              Internet cách mạng hóa giáo dục với hình thức học trực tuyến
+              (e-learning), lớp học đảo ngược, cá nhân hóa lộ trình học tập.
+              Giáo viên có thể tiếp cận công cụ giảng dạy tiên tiến, học sinh tự
+              học theo tốc độ riêng, và ranh giới giữa trường học và thế giới
+              thực dần được xóa bỏ.
+            </p>
+          </div>
+          <a class="back-top" href="#top">↑ Quay lại mục lục</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          // Trigger visibility
+          setTimeout(() => target.classList.add("visible"), 100);
+        });
+      });
+
+      // Intersection Observer for scroll-reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document.querySelectorAll(".section").forEach((s) => observer.observe(s));
+    </script>
+  </body>
+</html>
